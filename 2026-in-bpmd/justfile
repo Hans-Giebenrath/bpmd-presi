@@ -1,0 +1,34 @@
+default: watch
+
+prepare-bpmd:
+    cd ../../bpmn-parser; cargo build --release
+
+render:
+    #!/usr/bin/env bash
+    set -euo pipefail
+    shopt -s nullglob
+
+    for file in *.bpmd; do
+        out="${file%.bpmd}.svg"
+        csv_out="${file%.bpmd}.csv"
+
+        if ! [ -f "$out" ] || [ "$file" -nt "$out" ]; then
+            echo "Rendering $file -> $out"
+            "$CARGO_TARGET_DIR"/release/bpmd \
+                --input "$file" \
+                --output "$out.tmp" \
+                --visibility-table "$csv_out"
+            mv "$out.tmp" "$out"
+        fi
+    done
+
+watch: prepare-bpmd render
+    #!/usr/bin/env bash
+    set -euo pipefail
+
+
+    watchexec --postpone --exts bpmd -- just render &
+    watcher=$!
+    trap 'kill "$watcher" 2>/dev/null || true' EXIT
+
+    typst watch --open xdg-open presi.typ

@@ -1,0 +1,25 @@
+= Pool 1
+
+# Start
+- Encrypt
+# Send
+# Receive
+- Decrypt
+. End
+
+= Pool 2
+
+# Get Data
+- Process
+# Send Data
+. Finish
+
+OD Input <-p1-start ->p1-encrypt
+ & Input <-p1-encrypt ->p1-send
+ & Input <-p2-get-data ->p2-process
+ & Output <-p2-process ->p2-send
+ & Output <-p1-receive ->p1-decrypt
+ & Output <-p1-decrypt
+
+MF <-p1-send ->p2-get-data
+MF <-p2-send ->p1-receive

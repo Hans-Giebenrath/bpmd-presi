@@ -1,0 +1,123 @@
+%YAML 1.2
+---
+name: BPMD
+file_extensions:
+  - bpmd
+scope: source.bpmd
+
+# Based on the supplied Rust highlighter. Statement markers are recognized
+# at the start of a line; extensions and attributes are recognized in context.
+contexts:
+  main:
+    - match: '(?=\S)'
+      push: line-start
+
+  line-start:
+    - match: '//.*$'
+      scope: comment.line.double-slash.bpmd
+      pop: true
+    - match: '(?=\n|$)'
+      pop: true
+    - match: '\s+'
+    # Long markers must precede short markers, as in the Rust implementation.
+    - match: '(?:\.-|XG|\+G|OG|\*G|\.#|M#|T#|C#|>#|S#|E#|\^#|<#|X#|##|\+#|\.\.|M\.|S\.|E\.|\^\.|<\.|X\.|#\.|MF|OD|SD|<D|>D|O&|S&|<&|>&|==|=)'
+      scope: keyword.control.statement.bpmd
+      set: statement
+    - match: '(?:M!|T!|C!|S!|E!|\^!|<!|X!|#!|\+!|M\+|T\+|C\+|S\+|\^\+|#\+|\+\+)'
+      scope: entity.name.tag.boundary.bpmd
+      set: statement
+    - match: '[.!#\-X+O*&]'
+      scope: keyword.control.statement.bpmd
+      set: statement
+    - match: '\['
+      scope: punctuation.section.brackets.begin.bpmd
+      set: extension
+    - match: '\S+'
+      scope: invalid.illegal.unrecognized.bpmd
+      set: line-remainder
+
+  line-remainder:
+    - match: '//.*$'
+      scope: comment.line.double-slash.bpmd
+      pop: true
+    - match: '(?=\n|$)'
+      pop: true
+    - match: '\S+'
+      scope: invalid.illegal.unrecognized.bpmd
+
+  statement:
+    - match: '(?=\n|$)'
+      pop: true
+    - match: '//.*$'
+      scope: comment.line.double-slash.bpmd
+      pop: true
+    - match: '\['
+      scope: punctuation.section.brackets.begin.bpmd
+      push: extension
+    - match: '~(?:throw|catch|send|receive|manual|user|script|service|businessrule|multiple|loop|adhoc|compensation|blackbox)'
+      scope: storage.modifier.attribute.bpmd
+    - match: '@'
+      scope: punctuation.definition.identifier.bpmd
+      push: identifier
+    - match: '(?:<-|->)'
+      scope: keyword.operator.arrow.bpmd
+      push: arrow-label
+    - match: '[^\s\[~@/<>-]+'
+      scope: string.unquoted.display.bpmd
+    - match: '\S'
+      scope: string.unquoted.display.bpmd
+
+  identifier:
+    - match: '[A-Za-z0-9_:.\-]+'
+      scope: entity.name.label.identifier.bpmd
+      pop: true
+    - match: ''
+      pop: true
+
+  arrow-label:
+    - match: '[A-Za-z0-9_:.\-]+'
+      scope: entity.name.label.reference.bpmd
+      pop: true
+    - match: ''
+      pop: true
+
+  extension:
+    - meta_scope: meta.extension.bpmd
+    - match: '\]'
+      scope: punctuation.section.brackets.end.bpmd
+      pop: true
+    - match: '(?=\n|$)'
+      pop: true
+    - match: '//.*$'
+      scope: comment.line.double-slash.bpmd
+      pop: true
+    - match: '[()]'
+      scope: punctuation.section.group.bpmd
+    - match: '#'
+      scope: punctuation.definition.color.bpmd
+      push: color-label
+    - match: '(?:tee-data-without-protection|tee-external-root-access|tee-hardware-operators|tee-software-operators|mpc-data-without-protection|tee-already-protected|mpc-already-protected|tee-out-unprotect|tee-in-unprotect|mpc-out-unprotect|mpc-in-unprotect|tee-out-protect|tee-in-protect|mpc-out-protect|mpc-in-protect|secure-channel|unblackbox|stroke-color|fill-color|blackbox|tee-tasks|tee-lane|tee-pool|mpc-tasks|mpc-lane|mpc-pool|pe-bpmd|import|place)(?![\w-])'
+      scope: keyword.control.extension.bpm
+    - match: '(?:containing-pool-only|blocked|before|above|below|or|of)(?![\w-])'
+      scope: keyword.other.extension.secondary.bpmd
+    - match: '~(?:throw|catch|send|receive|manual|user|script|service|businessrule|multiple|loop|adhoc|compensation|blackbox)'
+      scope: storage.modifier.attribute.bpmd
+    - match: '@'
+      scope: keyword.operator.identifier.bpm
+      push: identifier
+    - match: '(?:<-|->)'
+      scope: keyword.operator.arrow.bpmd
+      push: arrow-label
+    - match: '"[^"\n\r]*"'
+      scope: string.quoted.double.bpmd
+    - match: '[^\s\]()#@~<>/-]+'
+      scope: string.unquoted.extension-value.bpmd
+    - match: '\S'
+      scope: string.unquoted.extension-value.bpmd
+
+  color-label:
+    - match: '[A-Za-z0-9_:.\-]+'
+      scope: constant.other.color.bpmd
+      pop: true
+    - match: ''
+      pop: true
