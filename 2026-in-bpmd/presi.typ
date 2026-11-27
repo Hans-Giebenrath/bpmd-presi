@@ -166,10 +166,18 @@ Good Ol' Textfiles.#pause Vim-ready.#pause I don't have a mouse.
 #align(center)[#image("./playground.jpg", height: 85%)]
 
 
-== First Slide
+= New Tooling
+= Layout
+= PE-BPMD In More Depth
+= Future
 
-Hello, Touying!
+== Thanks
 
-#pause
-
-Hello, Typst!
+#h(2cm) #box[
+  - WAT?
+  - Quick Comparison with Last Year
+  - New Tooling
+  - Layout
+  - PE-BPMD In More Depth
+  - Future
+]
