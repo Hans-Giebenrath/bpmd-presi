@@ -108,7 +108,6 @@
 == The Vision - BPMD
 
 Good Ol' Textfiles.#pause Vim-ready.#pause I don't have a mouse.
-#pause
 #code-image("vision", delay: true)
 
 == History
@@ -126,6 +125,22 @@ Good Ol' Textfiles.#pause Vim-ready.#pause I don't have a mouse.
 )
 
 = Quick Comparison with Last Year
+
+== It's Still Broken
+
+#grid(
+  columns: (auto, auto),
+  gutter: 1em,
+  align: horizon,
+  [
+    2025
+    #image("./unfinished_tool_1.jpg", height: 70%)
+  ],
+  [
+    2026
+    #image("./unfinished_tool_2.jpg", height: 70%)
+  ],
+)
 
 == Last Year Example
 
@@ -161,14 +176,157 @@ Good Ol' Textfiles.#pause Vim-ready.#pause I don't have a mouse.
   #H(65.8, 52.5, r: 10.4cm)
 ]
 
-== Last Year Example - This Year
+= New Tooling
+
+== Playground
 
 #align(center)[#image("./playground.jpg", height: 85%)]
 
-
-= New Tooling
 = Layout
 = PE-BPMD In More Depth
+
+== What is PE-BPMD?
+
+#grid(
+  columns: (auto, auto),
+
+  image("./pe-bpmn-paper-example.jpg", height: 60%),
+  [
+    #set text(size: 0.7em)
+    (Modified by me:)
+    #table(
+      columns: (auto, auto, auto, auto, auto),
+      align: (left, center, center, center, center),
+      inset: 8pt,
+      stroke: none,
+      fill: (x, y) => if y == 0 { luma(235) },
+
+      table.header([*Participant*], [*Data 1*], [*Protected Data 1*], [*Data 2*], [*Result*]),
+
+      [Party 1], [V], [H], [], [V],
+      [Party 2], [], [H], [V], [V],
+      [Network], [], [H], [], [V],
+    )
+  ],
+)
+
+#v(0.3em)
+#text(
+  size: 0.6em,
+  fill: gray,
+)[Pullonen, P., Tom, J., Matulevičius, R. et al. Privacy-enhanced BPMN: enabling data privacy analysis in business processes models. Softw Syst Model 18, 3235–3264 (2019). https://doi.org/10.1007/s10270-019-00718-z]
+
+#pause
+
+#H(95.7, 52)
+
+== Why PE-BPMD?
+
+#quote(
+  block: true,
+  attribution: [#text(
+    fill: gray,
+  )[Pullonen, P., Tom, J., Matulevičius, R. et al. Privacy-enhanced BPMN: enabling data privacy analysis in business processes models. Softw Syst Model 18, 3235–3264 (2019). https://doi.org/10.1007/s10270-019-00718-z]],
+)[
+  Modeling the querying system with details from the stakeholders’ business processes highlighted unforeseen (and unacceptable) data leakages.
+]
+
+== Where does PE-BPMD fit?
+
+#let node(body, accent: false, height: 4em) = block(
+  width: 100%,
+  height: height,
+  radius: 4pt,
+  stroke: 0.8pt + if accent { blue } else { gray },
+  fill: if accent { blue.lighten(90%) } else { luma(245) },
+  inset: 8pt,
+  align(center + horizon, body),
+)
+
+#grid(
+  columns: (1fr, auto, 1fr, auto, 1fr),
+  column-gutter: 0.0em,
+  align: center + horizon,
+
+  node[Security \ engineers],
+  text(size: 1.5em)[↔],
+  node(accent: true)[*PE-BPMN*],
+  text(size: 1.5em)[↔],
+  node[Business \ stakeholders],
+)
+
+#grid(
+  columns: (1fr, auto, 1fr, auto, 1fr),
+  column-gutter: 0.0em,
+  align: center + horizon,
+
+  node(
+    height: 7em,
+  )[In-depth Analysis of Protection Strategies (possibly using Proof Assistants#footnote[PE-BPMN is not a proof assistant])],
+  text(size: 1.5em)[->],
+  node(height: 7em, accent: true)[Higher-Level Solution Space Documentation],
+  text(size: 1.5em)[->],
+  node(height: 7em)[Evaluation],
+)
+
+== PE-BPMD
+
+== I: Graph Traversal
+
+== II: Graph Analysis Output
+
+#grid(
+  columns: (auto, 1fr),
+  column-gutter: 1em,
+  row-gutter: 0.4em,
+  $S$, [Set of PE-BPMD protections],
+  $D$, [Set of data objects],
+  $E$, [Set of entities (pools, protections, network)],
+)
+
+#v(0.8em)
+
+$
+  "DirectlyAccessibleData" & : E -> D -> cal(P)(S) \
+        "SoftwareOperator" & : E -> cal(P)(S) \
+     "TEEHardwareOperator" & : E -> cal(P)(S) \
+   "TEEExternalRootAccess" & : E -> cal(P)(S) \
+         "TEEVulnerableRV" & : E -> D -> cal(P)(S) \
+$
+
+== III: Visibility Table Cell for $e$, $d$
+
+#table(
+  columns: (auto, auto, auto, auto),
+  align: (left, center, center, center),
+  inset: 8pt,
+  stroke: none,
+  fill: (x, y) => if y == 0 { luma(235) },
+
+  table.header([*Participant*], [*#highlight[Data 1]*], [*Data 2*], [*Result*]),
+
+  [Party 1], [V], [], [V],
+  [#highlight[Party 2]], [#highlight[H]], [V], [V],
+  [Network], [H], [], [V],
+)
+
+
+== III: Visibility Table Cell for $e$, $d$
+
+#text(size: 0.9em)[
+  $
+    C(e)(d) & = "DirectlyAccessibleData"(e)(d) \
+     #pause & + "'A'" * sum_(e' in "TEEExternalRootAccess"(e)) C(e')(d) \
+     #pause & + "'P'" * sum_(e' in "TEEHardwareOperator"(e)) C(e')(d) \
+     #pause & + "'H'" * sum_(e' in "SoftwareOperator"(e)) C(e')(d) \
+     #pause & + "'A'" * sum_(e' in "TEEVulnerableRV"(e)) C(e')(d) \
+  $
+
+  #pause
+
+  Normalization of $C(e)(d)$: HHAPPAHV -> HHHP
+]
+
 = Future
 
 == Thanks
