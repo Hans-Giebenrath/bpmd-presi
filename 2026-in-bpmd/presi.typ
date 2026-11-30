@@ -273,6 +273,8 @@ Good Ol' Textfiles.#pause Vim-ready.#pause I don't have a mouse.
 
 == I: Graph Traversal
 
+
+
 == II: Graph Analysis Output
 
 #grid(
@@ -310,8 +312,7 @@ $
   [Network], [H], [], [V],
 )
 
-
-== III: Visibility Table Cell for $e$, $d$
+---
 
 #text(size: 0.9em)[
   $
@@ -324,7 +325,7 @@ $
 
   #pause
 
-  Normalization of $C(e)(d)$: HHAPPAHV -> HHHP
+  Normalization of $C(e)(d)$, for example: `HHAPPAHV` -> `HHHP`
 ]
 
 = Future
