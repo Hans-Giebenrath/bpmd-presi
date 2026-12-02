@@ -271,9 +271,10 @@ Good Ol' Textfiles.#pause Vim-ready.#pause I don't have a mouse.
 
 == PE-BPMD
 
-== I: Graph Traversal
-
-
+TODO make the algorithm explanation backwards.
+Here, show progressively more complex examples of SC, TEE, MPC and nesting.
+Then show that we need the Graph Analysis Output, as with those we can easily determine each cell.
+And then explain how we get to that Graph Analysis Output.
 
 == II: Graph Analysis Output
 
@@ -327,6 +328,10 @@ $
 
   Normalization of $C(e)(d)$, for example: `HHAPPAHV` -> `HHHP`
 ]
+
+== I: Protection Subgraphs
+
+
 
 = Future
 
