@@ -1,0 +1,32 @@
+= User 1
+
+# Start
+. Send
+
+= User 2
+
+# Receive
+. Send
+
+= User 3
+
+# Receive
+. End
+
+OD Data ->u1-send
+ & Data <-u2-receive ->u2-send
+ & Data <-u3-receive
+
+MF <-u1-send ->u2-receive
+MF <-u2-send ->u3-receive
+
+// FROM_HERE
+[pe-bpmd
+  (secure-channel @u1-send post-received)
+  (stroke-color #4444ff)
+]
+
+[pe-bpmd
+  (secure-channel @u2-send post-received)
+  (stroke-color #63b11f)
+]

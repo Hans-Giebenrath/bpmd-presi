@@ -1,0 +1,20 @@
+= User 1
+
+# Start
+. Send
+
+= User 2
+
+# Receive
+. End
+
+OD Data ->send
+ & Data <-receive
+
+MF <-send ->receive
+
+// FROM_HERE
+[pe-bpmd
+  (secure-channel @send @receive)
+  (stroke-color #4444ff)
+]

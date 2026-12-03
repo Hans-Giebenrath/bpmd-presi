@@ -31,9 +31,10 @@
     body,
   )
 })
-#let code-image(stem, start: 1, end: none, delay: false) = {
+#let code-image(stem, start: none, end: none, delay: false) = {
   let lines = read(stem + ".bpmd").split("\n")
-  let code = lines.slice(start - 1, end).join("\n")
+  let start = if start == none { lines.position(line => line.contains("FROM_HERE")) } else { start - 2 }
+  let code = lines.slice(if start == none { 0 } else { start + 1 }).join("\n")
 
   grid(
     columns: (auto, 1fr),
@@ -46,6 +47,35 @@
     } else {
       image(stem + ".svg", width: 100%)
     },
+  )
+}
+#let diag-vistab(stem, start: none, end: none) = {
+  let data = csv(stem + ".csv")
+  let header = data.first()
+  let rows = data.slice(1)
+  let lines = read(stem + ".bpmd").split("\n")
+  let start = if start == none { lines.position(line => line.contains("FROM_HERE")) } else { start - 2 }
+  let code = lines.slice(if start == none { 0 } else { start + 1 }).join("\n")
+
+
+  place(top + left, block(width: 100%, height: 100%)[
+    #align(left + horizon)[
+      #image(stem + ".svg", height: 100%, fit: "contain")
+    ]
+
+  ])
+  place(top + right, text(size: 0.6em)[#raw(code, lang: "bpmd", block: true)])
+  place(
+    bottom + right,
+    block(fill: white, inset: 0.1em, radius: 3pt)[#text(size: 0.8em)[
+      #table(
+        columns: header.len(),
+        inset: 5pt,
+        align: center + horizon,
+        table.header(..header.map(cell => strong(cell))),
+        ..rows.flatten(),
+      )
+    ]],
   )
 }
 #let H(x, y, r: 0.5cm) = place(
@@ -276,6 +306,22 @@ Here, show progressively more complex examples of SC, TEE, MPC and nesting.
 Then show that we need the Graph Analysis Output, as with those we can easily determine each cell.
 And then explain how we get to that Graph Analysis Output.
 
+---
+
+#diag-vistab("vistab-ex-1")
+
+---
+
+#diag-vistab("vistab-ex-2")
+
+---
+
+#diag-vistab("vistab-ex-3")
+
+---
+
+#diag-vistab("vistab-ex-4")
+
 == II: Graph Analysis Output
 
 #grid(
@@ -317,16 +363,47 @@ $
 
 #text(size: 0.9em)[
   $
-    C(e)(d) & = "DirectlyAccessibleData"(e)(d) \
+    C(e)(d) & = "'V'" * "DirectlyAccessibleData"(e)(d) \
      #pause & + "'A'" * sum_(e' in "TEEExternalRootAccess"(e)) C(e')(d) \
      #pause & + "'P'" * sum_(e' in "TEEHardwareOperator"(e)) C(e')(d) \
      #pause & + "'H'" * sum_(e' in "SoftwareOperator"(e)) C(e')(d) \
      #pause & + "'A'" * sum_(e' in "TEEVulnerableRV"(e)) C(e')(d) \
+     #pause & = "VHVHAPPAHV" + "VHVHAHV" "(for example)"
   $
 
-  #pause
+]
 
-  Normalization of $C(e)(d)$, for example: `HHAPPAHV` -> `HHHP`
+---
+
+Normalization of $C(e)(d)$, for example: `VHVHAPPAH` -> `HHHP`
+#pause
++ Sort by descending strength: H, P, A, V
++ Coalesce multiple PP... into one P \
+  #text(
+    size: 0.7em,
+  )[("sophisticated hacking" + "sophisticated hacking" = "sophisticated hacking")]
++ Coalesce multiple AA... into one A \
+  #text(
+    size: 0.7em,
+  )[("easy steps" + "easy steps" = "easy steps")]
++ Coalesce multiple VV... into one V \
++ Coalesce PA into P \
+  #text(
+    size: 0.7em,
+  )[("sophisticated hacking" + "easy steps" = "sophisticated hacking")]
++ If V is not the only letter, remove it
+
+#text(size: 0.7em)[(Not implemented today: HA -> H? Same reasoning as for PA -> P)]
+
+---
+
+#text(size: 0.9em)[
+  $
+    C(e)(d) & = "VHVHAPPAHV" + "VHVHAHV" "(for example)" \
+     #pause & = "HHHP" + "HHHA" "(normalization)" \
+     #pause & = "HHHA" "(take the weakest)" \
+  $
+
 ]
 
 == I: Protection Subgraphs

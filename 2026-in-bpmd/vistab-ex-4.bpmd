@@ -1,0 +1,37 @@
+= User
+
+# Start
+- Send
+. Receive
+
+= TEE
+
+# Receive
+- Process
+. Respond
+
+= Hetzner
+
+OD Data ->u-send
+ & Data [Encrypted] <-tee-receive ->tee-process
+OD Response <-u-receive
+ & Response [Encrypted] <-tee-process ->tee-respond
+
+MF <-u-send ->tee-receive
+MF <-tee-respond ->u-receive
+
+[place @u-start above @u-send]
+
+// FROM_HERE
+[pe-bpmd
+  (tee-pool @tee)
+  (tee-external-root-access blocked)
+  (tee-software-operators @user)
+  (tee-hardware-operators @hetzner)
+  (tee-in-protect @u-send @u)
+  (tee-in-unprotect @tee-receive)
+  (tee-out-protect @tee-respond)
+  (tee-out-unprotect @u-receive @u)
+  (stroke-color #4444ff)
+  (fill-color #f1f1ff)
+]
