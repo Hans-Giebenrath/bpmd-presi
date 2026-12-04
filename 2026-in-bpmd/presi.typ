@@ -106,6 +106,10 @@
 
 = WAT?
 
+== What is BPMN?
+
+TODO show a nice image of some diagram.
+
 == Why BPMN
 
 #text(size: 8pt)[My third-party view of how things went]
@@ -321,6 +325,14 @@ And then explain how we get to that Graph Analysis Output.
 ---
 
 #diag-vistab("vistab-ex-4")
+
+---
+
+#diag-vistab("vistab-ex-5")
+
+---
+
+#diag-vistab("vistab-ex-6")
 
 == II: Graph Analysis Output
 
