@@ -57,7 +57,6 @@
   let start = if start == none { lines.position(line => line.contains("FROM_HERE")) } else { start - 2 }
   let code = lines.slice(if start == none { 0 } else { start + 1 }).join("\n")
 
-
   place(top + left, block(width: 100%, height: 100%)[
     #align(left + horizon)[
       #image(stem + ".svg", height: 100%, fit: "contain")
@@ -108,7 +107,12 @@
 
 == What is BPMN?
 
-TODO show a nice image of some diagram.
+#align(center)[#image(
+  "./Buying-at-Amazon-Collaboration.webp",
+  height: 85%,
+)]
+
+#place(bottom)[#text(fill: gray, size: 0.7em)[https://www.businessprocessincubator.com/content/amazon-fulfillment/]]
 
 == Why BPMN
 
@@ -139,7 +143,7 @@ TODO show a nice image of some diagram.
   #H(61, 83, r: 0.8cm)
 ]
 
-== The Vision - BPMD
+== The Vision - BPMD (#emph[BPM]N #emph[D]SL)
 
 Good Ol' Textfiles.#pause Vim-ready.#pause I don't have a mouse.
 #code-image("vision", delay: true)
@@ -219,7 +223,13 @@ Good Ol' Textfiles.#pause Vim-ready.#pause I don't have a mouse.
 = Layout
 = PE-BPMD In More Depth
 
-== What is PE-BPMD?
+== What is PE-BPMN?
+#place(bottom)[
+  #text(
+    size: 0.6em,
+    fill: gray,
+  )[Pullonen, P., Tom, J., Matulevičius, R. et al. Privacy-enhanced BPMN: enabling data privacy analysis in business processes models. Softw Syst Model 18, 3235–3264 (2019). https://doi.org/10.1007/s10270-019-00718-z]
+]
 
 #grid(
   columns: (auto, auto),
@@ -241,18 +251,22 @@ Good Ol' Textfiles.#pause Vim-ready.#pause I don't have a mouse.
       [Party 2], [], [H], [V], [V],
       [Network], [], [H], [], [V],
     )
+    #pause
+    / H: "Hidden", access to the ciphertext only.
+    / A: "Accessible", access to the ciphertext _and_ decryption keys (or similar).
+    / V: "Visible", access to the plaintext.
   ],
 )
 
-#v(0.3em)
-#text(
-  size: 0.6em,
-  fill: gray,
-)[Pullonen, P., Tom, J., Matulevičius, R. et al. Privacy-enhanced BPMN: enabling data privacy analysis in business processes models. Softw Syst Model 18, 3235–3264 (2019). https://doi.org/10.1007/s10270-019-00718-z]
 
-#pause
+#alternatives[][#H(95.7, 52)][#H(73, 40, r: 7cm)]
 
-#H(95.7, 52)
+== Toivo and Me about Visibility Table Generation (paraphrased, from memory)
+
+/ Toivo: It's easy!
+/ Armin: Trivial!
+/ Toivo: Just a simple path traversal!
+/ Armin: Praise the Lord!
 
 == Why PE-BPMD?
 
@@ -303,24 +317,63 @@ Good Ol' Textfiles.#pause Vim-ready.#pause I don't have a mouse.
   node(height: 7em)[Evaluation],
 )
 
-== PE-BPMD
+== Plethora of Protections in PE-BPMN
 
-TODO make the algorithm explanation backwards.
-Here, show progressively more complex examples of SC, TEE, MPC and nesting.
-Then show that we need the Graph Analysis Output, as with those we can easily determine each cell.
-And then explain how we get to that Graph Analysis Output.
+#image("./pe-bpmn-tree.png")
+
+== What is PE-BPMD?
+
+#grid(
+  columns: (1fr, 1fr),
+  align: horizon,
+  text(size: 0.34em)[#raw(read("./vistab-ex-6.bpmd"), lang: "bpmd", block: false)],
+  [My interpretation of PE-BPMN stuffed into BPMD.],
+)
 
 ---
+
++ `[pe-bpmd (secure-channel ...) (...) ...]`
++ `[pe-bpmd (tee-tasks ...) (...) ...]`
++ `[pe-bpmd (tee-lane ...) (...) ...]`
++ `[pe-bpmd (tee-pool ...) (...) ...]`
++ `[pe-bpmd (mpc-tasks ...) (...) ...]`
++ `[pe-bpmd (mpc-lane ...) (...) ...]`
++ `[pe-bpmd (mpc-pool ...) (...) ...]`
+
+==
 
 #diag-vistab("vistab-ex-1")
 
 ---
 
 #diag-vistab("vistab-ex-2")
+#pause
+#H(96.35, 90.6, r: 0.7cm)
+#H(11.25, 90.9, r: 1.0cm)
 
 ---
 
 #diag-vistab("vistab-ex-3")
+#pause
+#align(center + horizon)[
+  #box(fill: white, inset: 0.7em, stroke: black)[
+    / P: "Physically accessible": Can be accessed with some physical hacking.
+  ]
+]
+
+---
+
+#diag-vistab("vistab-ex-3.2")
+#H(84, 14, r: 1em)
+#H(1.5, 96.7, r: 0.9em)
+
+---
+
+TODO show external root access
+
+---
+
+TODO Mention that the TEE task cannot be receiver or sender in one, as that would thwart our analysis of transported data.
 
 ---
 
@@ -329,6 +382,15 @@ And then explain how we get to that Graph Analysis Output.
 ---
 
 #diag-vistab("vistab-ex-5")
+#alternatives[][
+  #H(87, 10, r: 1.2em)
+  #H(87, 54, r: 1.2em)
+  #H(11.5, 22, r: 0.9em)
+][
+  #H(91, 13, r: 1.2em)
+  #H(91, 67, r: 1.2em)
+  #H(23.4, 22, r: 0.9em)
+][]
 
 ---
 
