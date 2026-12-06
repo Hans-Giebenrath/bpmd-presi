@@ -14,6 +14,13 @@
     margin: (x: 0.5cm, y: 1.0cm),
   ),
 )
+#show table.cell.where(y: 0): strong
+#set table(
+  stroke: none,
+  inset: 5pt,
+  fill: (_, y) => if y == 0 { rgb("EAF2F5") },
+  align: (x, y) => if x == 0 { left } else { center },
+)
 #set raw(syntaxes: "bpmd.sublime-syntax")
 #let fit(body) = layout(size => {
   let natural = measure(body)
@@ -69,8 +76,6 @@
     block(fill: white, inset: 0.1em, radius: 3pt)[#text(size: 0.8em)[
       #table(
         columns: header.len(),
-        inset: 5pt,
-        align: center + horizon,
         table.header(..header.map(cell => strong(cell))),
         ..rows.flatten(),
       )
@@ -239,13 +244,8 @@ Good Ol' Textfiles.#pause Vim-ready.#pause I don't have a mouse.
     #set text(size: 0.7em)
     (Modified by me:)
     #table(
-      columns: (auto, auto, auto, auto, auto),
-      align: (left, center, center, center, center),
-      inset: 8pt,
-      stroke: none,
-      fill: (x, y) => if y == 0 { luma(235) },
-
-      table.header([*Participant*], [*Data 1*], [*Protected Data 1*], [*Data 2*], [*Result*]),
+      columns: 5,
+      table.header([Participant], [Data 1], [Protected Data 1], [Data 2], [Result]),
 
       [Party 1], [V], [H], [], [V],
       [Party 2], [], [H], [V], [V],
@@ -259,7 +259,14 @@ Good Ol' Textfiles.#pause Vim-ready.#pause I don't have a mouse.
 )
 
 
-#alternatives[][#H(95.7, 52)][#H(73, 40, r: 7cm)]
+#alternatives[][
+  // The table shows that some data is visible which might should be protected.
+  #H(95.85, 41.4)
+][
+  // This table is the thing I am interested in, and I want to show how to calculate it.
+  // Because it is not as trivial as Toivo and I thought.
+  #H(73, 40, r: 7cm)
+]
 
 == Toivo and Me about Visibility Table Generation (paraphrased, from memory)
 
@@ -343,6 +350,17 @@ Good Ol' Textfiles.#pause Vim-ready.#pause I don't have a mouse.
 ==
 
 #diag-vistab("vistab-ex-1")
+#pause
+#H(35.55, 41)
+#pause
+#place(
+  top + left,
+  dx: 49%,
+  dy: 37%,
+  [#box(fill: white, inset: 0.3em)[V + H = V]],
+)
+#H(96.36, 84.7)
+
 
 ---
 
@@ -369,11 +387,13 @@ Good Ol' Textfiles.#pause Vim-ready.#pause I don't have a mouse.
 
 ---
 
-TODO show external root access
+#diag-vistab("vistab-ex-3.3")
+#H(85, 9.5, r: 0.8em)
+#H(1.3, 96.9, r: 0.7em)
 
 ---
 
-TODO Mention that the TEE task cannot be receiver or sender in one, as that would thwart our analysis of transported data.
+#diag-vistab("vistab-ex-3.4")
 
 ---
 
@@ -396,7 +416,20 @@ TODO Mention that the TEE task cannot be receiver or sender in one, as that woul
 
 #diag-vistab("vistab-ex-6")
 
-== II: Graph Analysis Output
+
+== III: Visibility Table Cell for $e$, $d$
+
+#table(
+  columns: 4,
+  table.header([Pool], [#highlight[Data 1]], [Data 2], [...]),
+  [#highlight[User 1]], [#highlight[HHHA]], [HP], [...],
+  [User 2], [V], [], [...],
+  [Network], [HH], [HH], [...],
+)
+#pause
+$C("User 1")("Data 1")$
+
+---
 
 #grid(
   columns: (auto, 1fr),
@@ -417,55 +450,63 @@ $
          "TEEVulnerableRV" & : E -> D -> cal(P)(S) \
 $
 
-== III: Visibility Table Cell for $e$, $d$
-
-#table(
-  columns: (auto, auto, auto, auto),
-  align: (left, center, center, center),
-  inset: 8pt,
-  stroke: none,
-  fill: (x, y) => if y == 0 { luma(235) },
-
-  table.header([*Participant*], [*#highlight[Data 1]*], [*Data 2*], [*Result*]),
-
-  [Party 1], [V], [], [V],
-  [#highlight[Party 2]], [#highlight[H]], [V], [V],
-  [Network], [H], [], [V],
-)
-
 ---
 
 #text(size: 0.9em)[
   $
-    C(e)(d) & = "'V'" * "DirectlyAccessibleData"(e)(d) \
-     #pause & + "'A'" * sum_(e' in "TEEExternalRootAccess"(e)) C(e')(d) \
-     #pause & + "'P'" * sum_(e' in "TEEHardwareOperator"(e)) C(e')(d) \
-     #pause & + "'H'" * sum_(e' in "SoftwareOperator"(e)) C(e')(d) \
-     #pause & + "'A'" * sum_(e' in "TEEVulnerableRV"(e)) C(e')(d) \
-     #pause & = "VHVHAPPAHV" + "VHVHAHV" "(for example)"
+         C(e)(d) & = "'V'" * (|"DirectlyAccessibleData"(e)(d)| * "'H'") \
+    #pause#pause & + "'A'" * sum_(e' in "TEEExternalRootAccess"(e)) C(e')(d) \
+          #pause & + "'P'" * sum_(e' in "TEEHardwareOperator"(e)) C(e')(d) \
+          #pause & + "'H'" * sum_(e' in "SoftwareOperator"(e)) C(e')(d) \
+          #pause & + "'A'" * sum_(e' in "TEEVulnerableRV"(e)) C(e')(d) \
+          #pause & = "VHVHAPPAHV" + "VHVHAHV" "(for example)"
   $
 
+  #only("2")[
+    #place(bottom + left)[
+      #image("./vistab-ex-2.svg", height: 79%)
+    ]
+    #place(center + horizon, dx: 2em)[
+      #let data = csv("./vistab-ex-2.csv")
+      #let header = data.first()
+      #let rows = data.slice(1)
+      #v(2cm)
+      #table(
+        columns: header.len(),
+        table.header(..header.map(cell => strong(cell))),
+        ..rows.flatten(),
+      )
+      $
+        & C("User 3")("Data") \
+        & = "'V'" * (|{"secchan1", "secchan2"}| * "'H'") = "VHH" \
+        & C("User 1")("Data") \
+        & = "'V'" * (|{}| * "'H'") = "V"
+      $
+    ]
+  ]
 ]
 
 ---
 
+#let ex(body) = text(size: 0.8em, fill: gray)[\= #body]
+
 Normalization of $C(e)(d)$, for example: `VHVHAPPAH` -> `HHHP`
 #pause
-+ Sort by descending strength: H, P, A, V
-+ Coalesce multiple PP... into one P \
++ Sort by descending strength: H, P, A, V #ex("HHHPPAAVV")
++ Coalesce multiple PP... into one P #ex("HHHPAAVV") \
   #text(
     size: 0.7em,
-  )[("sophisticated hacking" + "sophisticated hacking" = "sophisticated hacking")]
-+ Coalesce multiple AA... into one A \
+  )[("hardware hacking" + "hardware hacking" = "hardware hacking")]
++ Coalesce multiple AA... into one A #ex("HHHPAVV") \
   #text(
     size: 0.7em,
-  )[("easy steps" + "easy steps" = "easy steps")]
-+ Coalesce multiple VV... into one V \
-+ Coalesce PA into P \
+  )[("easy software steps" + "easy software steps" = "easy software steps")]
++ Coalesce multiple VV... into one V #ex("HHHPAV") \
++ Coalesce PA into P #ex("HHHPV") \
   #text(
     size: 0.7em,
-  )[("sophisticated hacking" + "easy steps" = "sophisticated hacking")]
-+ If V is not the only letter, remove it
+  )[("hardware hacking" + "easy software steps" = "hardware hacking")]
++ If V is not the only letter, remove it #ex("HHHP")
 
 #text(size: 0.7em)[(Not implemented today: HA -> H? Same reasoning as for PA -> P)]
 
@@ -477,12 +518,20 @@ Normalization of $C(e)(d)$, for example: `VHVHAPPAH` -> `HHHP`
      #pause & = "HHHP" + "HHHA" "(normalization)" \
      #pause & = "HHHA" "(take the weakest)" \
   $
+  #pause
+  #table(
+    columns: 4,
+    table.header("Pool", "Data 1", "Data 2", "..."),
+    [User 1], [HHHA], [], [],
+    [User 2], [], [], [],
+    [User 3], [], [], [],
+  )
 
 ]
 
 == I: Protection Subgraphs
 
-
+How do we calculate DirectlyAccessibleData?
 
 = Future
 
