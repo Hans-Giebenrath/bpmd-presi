@@ -275,6 +275,10 @@ Good Ol' Textfiles.#pause Vim-ready.#pause I don't have a mouse.
 / Toivo: Just a simple path traversal!
 / Armin: Praise the Lord!
 
+#pause
+
+#align(center + horizon)[*Gets complicated with nested protections.*]
+
 == Why PE-BPMD?
 
 #quote(
@@ -529,9 +533,15 @@ Normalization of $C(e)(d)$, for example: `VHVHAPPAH` -> `HHHP`
 
 ]
 
-== I: Protection Subgraphs
+== Directly Accessible Data: #text(size: 0.8em)[Message Flows and Data Associations]
 
-How do we calculate DirectlyAccessibleData?
+#highlight[TODO] #image("./accesisble_data_analysis.png", height: 71%)
+
+== Directly Visible Data: `tee-tasks` and `mpc-tasks`
+
+#align(center + horizon)[
+  #image("./tasks-protection.pdf", height: 84%)
+]
 
 = Future
 

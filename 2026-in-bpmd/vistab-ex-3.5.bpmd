@@ -1,0 +1,21 @@
+= User 1
+
+# Start
+- Send
+. Receive
+
+= User 2
+
+# Start
+- Receive and TEE Process
+. Respond
+
+OD Data ->u1-send
+OD Response <-u1-receive
+ & Response [Encrypted] <-u2-process ->u2-respond
+
+MF <-u1-send ->u2-receive
+MF <-u2-respond ->u1-receive
+
+[place @u1-start above @u1-send]
+// FROM_HERE

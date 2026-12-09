@@ -1,0 +1,37 @@
+= User 1
+
+# Start
+- Send
+. Receive
+
+= User 2
+
+# Receive
+- TEE Process
+. Respond
+
+= Software Admin
+
+= TTP
+
+OD Data ->u1-send
+ & Data [Encrypted] <-u2-receive ->u2-process
+OD Response <-u1-receive
+ & Response [Encrypted] <-u2-process ->u2-respond
+
+MF <-u1-send ->u2-receive
+MF <-u2-respond ->u1-receive
+
+[place @u1-start above @u1-send]
+
+// FROM_HERE
+[pe-bpmd
+  (tee-tasks @process)
+  (tee-external-root-access @ttp)
+  (tee-software-operators @admin @u2)
+  (tee-hardware-operators containing-pool-only)
+  (tee-in-protect @u1-send @u1)
+  (tee-out-unprotect @u1-receive @u1)
+  (stroke-color #4444ff)
+  (fill-color #bbbbbb)
+]
