@@ -1,0 +1,33 @@
+= User
+
+# Start
+- Send
+. Receive
+
+= Hetzner
+
+== TEE
+
+# Receive
+. End
+
+= Some Admin
+
+OD Data ->u-send
+ & Data <-tee-receive
+
+MF <-u-send ->tee-receive
+
+[place @u-start above @u-send]
+
+// FROM_HERE
+[pe-bpmd
+  (tee-lane @tee)
+  (tee-external-root-access blocked)
+  (tee-software-operators @some-admin @hetzner)
+  (tee-hardware-operators @hetzner)
+  (tee-in-protect @u-send @u)
+  (tee-in-unprotect @tee-receive)
+  (stroke-color #4444ff)
+  (fill-color #f1f1ff)
+]

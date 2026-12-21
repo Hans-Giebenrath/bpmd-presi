@@ -13,9 +13,9 @@
 = Hetzner
 
 OD Data ->u-send
- & Data [Encrypted] <-tee-receive ->tee-process
+ & Data <-tee-receive ->tee-process
 OD Response <-u-receive
- & Response [Encrypted] <-tee-process ->tee-respond
+ & Response <-tee-process ->tee-respond
 
 MF <-u-send ->tee-receive
 MF <-tee-respond ->u-receive

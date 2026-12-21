@@ -38,16 +38,18 @@
     body,
   )
 })
-#let code-image(stem, start: none, end: none, delay: false) = {
+#let pe-of-code(stem, start: none) = {
   let lines = read(stem + ".bpmd").split("\n")
   let start = if start == none { lines.position(line => line.contains("FROM_HERE")) } else { start - 2 }
   let code = lines.slice(if start == none { 0 } else { start + 1 }).join("\n")
-
+  raw(code, lang: "bpmd", block: true)
+}
+#let code-image(stem, start: none, delay: false) = {
   grid(
     columns: (auto, 1fr),
     gutter: 1em,
     align: horizon,
-    fit(raw(code, lang: "bpmd", block: true)),
+    fit(pe-of-code(stem, start: start)),
     if delay {
       pause
       image(stem + ".svg", width: 100%)
@@ -56,13 +58,10 @@
     },
   )
 }
-#let diag-vistab(stem, start: none, end: none) = {
+#let diag-vistab(stem, start: none) = {
   let data = csv(stem + ".csv")
   let header = data.first()
   let rows = data.slice(1)
-  let lines = read(stem + ".bpmd").split("\n")
-  let start = if start == none { lines.position(line => line.contains("FROM_HERE")) } else { start - 2 }
-  let code = lines.slice(if start == none { 0 } else { start + 1 }).join("\n")
 
   place(top + left, block(width: 100%, height: 100%)[
     #align(left + horizon)[
@@ -70,7 +69,7 @@
     ]
 
   ])
-  place(top + right, text(size: 0.6em)[#raw(code, lang: "bpmd", block: true)])
+  place(top + right, text(size: 0.6em)[#pe-of-code(stem, start: start)])
   place(
     bottom + right,
     block(fill: white, inset: 0.1em, radius: 3pt)[#text(size: 0.8em)[
@@ -88,6 +87,13 @@
   dy: y * 1% - r,
   circle(radius: r, stroke: 4pt + red),
 )
+#let T(x, y, r: 0.5cm, body) = place(
+  top + left,
+  dx: x * 1% - r,
+  dy: y * 1% - r,
+  body,
+)
+
 
 
 #title-slide[
@@ -533,9 +539,64 @@ Normalization of $C(e)(d)$, for example: `VHVHAPPAH` -> `HHHP`
 
 ]
 
-== Directly Accessible Data: #text(size: 0.8em)[Message Flows and Data Associations]
+---
+#text(size: 0.7em)[
+  $
+    "DirectlyAccessibleData" & : E -> D -> cal(P)(S) \
+          "SoftwareOperator" & : E -> cal(P)(S) \
+       "TEEHardwareOperator" & : E -> cal(P)(S) \
+     "TEEExternalRootAccess" & : E -> cal(P)(S) \
+           "TEEVulnerableRV" & : E -> D -> cal(P)(S) \
+  $
+  #pause
+  #pe-of-code("vistab-ex-3")]
+
+#alternatives[][
+  #H(30, 23, r: 0.3em)
+  #H(0.5, 66.6, r: 0.3em)
+][
+  #H(29, 29.6, r: 0.3em)
+  #H(0.5, 71.2, r: 0.3em)
+][
+  #H(27, 36.6, r: 0.3em)
+  #H(0.5, 61.6, r: 0.3em)
+][
+  #H(33, 43.8, r: 0.3em)
+  #H(29.5, 76.6, r: 0.7em)
+][
+  #H(30, 16, r: 0.3em)
+]
+
+== Directly Accessible Data: #text(size: 0.8em)[Data Associations]
 
 #highlight[TODO] #image("./accesisble_data_analysis.png", height: 71%)
+== Directly Accessible Data: #text(size: 0.8em)[Message Flows]
+
+#place(top + left, dy: 1.25em, block(width: 100%, height: 100% - 0.5em)[
+  #align(left + horizon)[
+    #image("dir-acc-d-lane.svg", height: 100%, fit: "contain")
+  ]
+])
+#place(top + right, dy: 1.5em, text(size: 0.6em)[#pe-of-code("dir-acc-d-lane")])
+#pause
+#T(12.75, 61.1)[
+  #box[#circle(radius: 0.3em, stroke: 4pt + red)] #box(fill: white, inset: 0.2em)["Data": ${"tee1"}$]
+]
+
+#pause
+#place(right + horizon, dy: 1.6em)[
+  Seen by Lane, Pool, HW Op and SW Op
+]
+#pause
+#place(bottom + right)[
+  $
+           "DirAccData"("TEE")("Data") & = {{"tee1"}, ...} \
+       #pause
+       "DirAccData"("Hetzner")("Data") & = {{"tee1"}, ...} \
+    #pause
+    "DirAccData"("Some Admin")("Data") & = {{"tee1"}, ...}
+  $
+]
 
 == Directly Visible Data: `tee-tasks` and `mpc-tasks`
 
