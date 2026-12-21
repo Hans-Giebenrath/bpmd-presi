@@ -576,6 +576,15 @@ Normalization of $C(e)(d)$, for example: `VHVHAPPAH` -> `HHHP`
   #H(30, 16, r: 0.3em)
 ]
 
+== Directly Accessible Data
+
+#grid(
+  columns: 3,
+  gutter: 1em,
+  align: horizon,
+  image(width: 7em, "./df.pdf"), image(width: 7em, "./mf.pdf"), image("./nested-protections.svg"),
+)
+
 == Directly Accessible Data: #text(size: 0.8em)[Data Associations]
 
 #let dad-da-slide(stem, body) = [
