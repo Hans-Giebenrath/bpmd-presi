@@ -58,6 +58,15 @@
     },
   )
 }
+#let just-diag(stem, dy: 1.25em, lower_padding: 0.5em) = place(top + left, dy: dy, block(
+  width: 100%,
+  height: 100% - lower_padding,
+)[
+  #align(left + horizon)[
+    #image(stem + ".svg", height: 100%, fit: "contain")
+  ]
+])
+
 #let diag-vistab(stem, start: none) = {
   let data = csv(stem + ".csv")
   let header = data.first()
@@ -569,14 +578,51 @@ Normalization of $C(e)(d)$, for example: `VHVHAPPAH` -> `HHHP`
 
 == Directly Accessible Data: #text(size: 0.8em)[Data Associations]
 
+#let dad-da-slide(stem, body) = [
+
+  #just-diag(stem, lower_padding: 2em)
+  #place(right, dy: 1em)[
+    #align(left)[
+      #text(size: 1.0em)[
+        Owner:
+        + Lane or Pool, and
+        + Pool for lane crossings.
+      ]
+    ]
+  ]
+  #pause
+  #place(right + horizon, dy: 1em)[
+    #text(size: 1.0em)[#body]
+  ]
+]
+
+#dad-da-slide("dir-acc-d-df-1")[
+  $"DirAccData"("Pool")("Data") = {{}, ...}$
+]
+---
+
+#dad-da-slide("dir-acc-d-df-2")[
+  $"DirAccData"("TEE")("Data") = {{}, ...}$
+]
+
+---
+
+#dad-da-slide("dir-acc-d-df-3")[
+  $
+    "DirAccData"("MPC 1")("Data") & = {{}, ...} \
+    "DirAccData"("MPC 2")("Data") & = {{}, ...} \
+      "DirAccData"("TEE")("Data") & = {{}, ...}
+  $
+]
+
+
+
+---
+
 #highlight[TODO] #image("./accesisble_data_analysis.png", height: 71%)
 == Directly Accessible Data: #text(size: 0.8em)[Message Flows]
 
-#place(top + left, dy: 1.25em, block(width: 100%, height: 100% - 0.5em)[
-  #align(left + horizon)[
-    #image("dir-acc-d-lane.svg", height: 100%, fit: "contain")
-  ]
-])
+#just-diag("dir-acc-d-lane")
 #place(top + right, dy: 1.5em, text(size: 0.6em)[#pe-of-code("dir-acc-d-lane")])
 #pause
 #T(12.75, 61.1)[

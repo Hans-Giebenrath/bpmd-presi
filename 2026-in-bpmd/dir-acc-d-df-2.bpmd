@@ -1,0 +1,25 @@
+= Pool
+
+== Lane 1
+
+# Create Data
+. End
+
+== TEE
+
+# Start
+. Receive Data
+
+= Hetzner
+
+OD Data [unprotected] ->tee-receive
+
+// FROM_HERE
+[pe-bpmd
+  (tee-lane @tee)
+  (tee-external-root-access blocked)
+  (tee-software-operators @hetzner @pool)
+  (tee-hardware-operators @hetzner @pool)
+  (stroke-color #4444ff)
+  (fill-color #f1f1ff)
+]

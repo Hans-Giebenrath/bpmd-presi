@@ -1,0 +1,15 @@
+= Pool
+
+== Lane 1
+
+# Start
+. End
+
+== Lane 2
+
+# Start
+. Receive Data
+
+= .
+
+OD Data [unprotected] ->2-receive
