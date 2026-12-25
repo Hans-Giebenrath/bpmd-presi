@@ -1,0 +1,35 @@
+= Pool 1
+
+# Start
+- T1
+- T2
+- T3
+- T4
+ ^! ->end 
+. End
+
+# Obstacle
+. End
+
+. End <-end
+
+= Pool 2
+
+
+# Start
+- T1
+- T2
+- T3
+- T4
+. End
+
+# Obstacle
+. End
+
+MF <-p1-t1 ->p2-s
+MF <-p1-t2 ->p2-t2
+MF <-p1-t3 ->p2-t3
+MF <-p1-t4 ->p2-t4
+
+[place @p2-obstacle above @p2-t3]
+[place @p1-obstacle below @p1-t3]

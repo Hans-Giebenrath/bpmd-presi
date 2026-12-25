@@ -44,17 +44,17 @@
   let code = lines.slice(if start == none { 0 } else { start + 1 }).join("\n")
   raw(code, lang: "bpmd", block: true)
 }
-#let code-image(stem, start: none, delay: false) = {
+#let code-image(stem, start: none, delay: false, width: 100%, columns: (auto, 1fr)) = {
   grid(
-    columns: (auto, 1fr),
+    columns: columns,
     gutter: 1em,
     align: horizon,
     fit(pe-of-code(stem, start: start)),
     if delay {
       pause
-      image(stem + ".svg", width: 100%)
+      image(stem + ".svg", width: width)
     } else {
-      image(stem + ".svg", width: 100%)
+      image(stem + ".svg", width: width)
     },
   )
 }
@@ -241,6 +241,75 @@ Good Ol' Textfiles.#pause Vim-ready.#pause I don't have a mouse.
 #align(center)[#image("./playground.jpg", height: 85%)]
 
 = Layout
+
+== Sugiyama
+
+#align(center + horizon)[
+  #image("./sugiyama-phases.svg", width: 80%)
+]
+
+== Sugiyama for BPMN
+
+joc p3.1
+
+== Message Flows
+
+#code-image("layout-mf-1")
+
+== Message Flows & Import & Blackbox
+
+#code-image("layout-mf-2")
+
+== Import & Blackbox
+
+#block(height: 83%)[
+  #code-image("tjocall", width: 60%, columns: (12em, 1fr))
+]
+
+---
+
+#block(height: 83%)[
+  #code-image("tjocall-bb1", width: 60%, columns: (12em, 1fr))
+]
+
+---
+
+#block(height: 83%)[
+  #code-image("tjocall-bb2", width: 60%, columns: (12em, 1fr))
+]
+
+---
+
+#block(height: 83%)[
+  #code-image("tjocall-bb3", width: 60%, columns: (12em, 1fr))
+]
+
+---
+
+#block(height: 83%)[
+  #code-image("tjocall-bb4", width: 60%, columns: (12em, 1fr))
+]
+
+
+== Data Nodes
+
+Talk about the strategy.
+
+Move them into the next layer if possible.
+Problem with funny inconsistency if the message flow comes in from inside - algorithm favors to throw the data node to the top, because it does not know whether there is enough room below-right to push the data node there and thus allow the message flow to come in straight. MAKE AN IMAGE FOR THAT
+
+Mention that this "trick" works quite well in practice, because the room usually would not be used anyway (only for ending nodes or the message flow problem - actually could show ending nodes there as well)
+
+== Gateway Outgoing Nodes ILP
+
+Show the other paper which evaluated visual aesthetics around gateway nodes.
+
+== Display Text Positioning
+
+Grid and just brute forcing it. Could
+
+== Positioning
+
 = PE-BPMD In More Depth
 
 == What is PE-BPMN?
@@ -624,11 +693,6 @@ Normalization of $C(e)(d)$, for example: `VHVHAPPAH` -> `HHHP`
   $
 ]
 
-
-
----
-
-#highlight[TODO] #image("./accesisble_data_analysis.png", height: 71%)
 == Directly Accessible Data: #text(size: 0.8em)[Message Flows]
 
 #just-diag("dir-acc-d-lane")

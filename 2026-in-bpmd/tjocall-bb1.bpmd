@@ -1,0 +1,3 @@
+[import "tjocall.bpmd"]
+[blackbox all]
+[unblackbox @output-party]       
