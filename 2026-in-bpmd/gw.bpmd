@@ -1,0 +1,10 @@
+= Pool
+
+== Lane 2
+
+# Start
+X GW ->gw
+
+. End 1 <-gw
+. End 2 <-gw
+. End 3 <-gw

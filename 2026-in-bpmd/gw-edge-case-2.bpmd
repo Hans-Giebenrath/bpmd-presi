@@ -1,0 +1,7 @@
+# Start
+X GW ->out
+
+. End 1 <-out
+. End 2 <-out
+
+[place @start above @gw]

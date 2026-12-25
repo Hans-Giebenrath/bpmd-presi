@@ -5,7 +5,7 @@
 - T2
 - T3
 - T4
- ^! ->end 
+ ^! ->end boundary event
 . End
 
 # Obstacle

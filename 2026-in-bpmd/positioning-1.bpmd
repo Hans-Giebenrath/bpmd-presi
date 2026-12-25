@@ -1,0 +1,32 @@
+= Pool 1
+
+# Start
+- T1
+- T2
+- T3
+- T4
+. End
+
+# S2
+- T5
+- T6
+. End
+
+= Pool 2
+
+
+# Start
+- T1
+- T2
+- T3
+- T4
+. End
+
+OD Data <-p1-s ->p1-t1
+ & Data <-p1-t1 ->p1-t2
+ & Data <-p1-t2 ->p1-t3
+
+MF <-p1-t1 ->p2-s
+MF <-p1-t6 ->p2-t3
+
+//[place @t6 above @p1-t2]

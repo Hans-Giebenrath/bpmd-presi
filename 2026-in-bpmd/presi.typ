@@ -90,11 +90,11 @@
     ]],
   )
 }
-#let H(x, y, r: 0.5cm) = place(
+#let H(x, y, r: 0.5cm, fill: none, stroke: 4pt + red) = place(
   top + left,
   dx: x * 1% - r,
   dy: y * 1% - r,
-  circle(radius: r, stroke: 4pt + red),
+  circle(radius: r, stroke: stroke, fill: fill),
 )
 #let T(x, y, r: 0.5cm, body) = place(
   top + left,
@@ -250,7 +250,7 @@ Good Ol' Textfiles.#pause Vim-ready.#pause I don't have a mouse.
 
 == Sugiyama for BPMN
 
-joc p3.1
+#code-image("last-year")
 
 == Message Flows
 
@@ -293,22 +293,139 @@ joc p3.1
 
 == Data Nodes
 
-Talk about the strategy.
+#block(height: 83%)[
+  #code-image("layout-data-1", width: 70%)
+]
+#alternatives[
+][
+  #H(27, 92, fill: red, r: 0.2em)
+  #H(37, 95, fill: red, r: 0.2em)
+  #H(46, 95, fill: red, r: 0.2em)
+][
+  #H(41.2, 62, fill: red, r: 0.2em)
+][
+  #H(37, 30, fill: red, r: 0.2em)
+]
 
-Move them into the next layer if possible.
-Problem with funny inconsistency if the message flow comes in from inside - algorithm favors to throw the data node to the top, because it does not know whether there is enough room below-right to push the data node there and thus allow the message flow to come in straight. MAKE AN IMAGE FOR THAT
+---
 
-Mention that this "trick" works quite well in practice, because the room usually would not be used anyway (only for ending nodes or the message flow problem - actually could show ending nodes there as well)
+#code-image("layout-data-2")
+
+---
+
+#code-image("layout-data-3")
 
 == Gateway Outgoing Nodes ILP
 
-Show the other paper which evaluated visual aesthetics around gateway nodes.
+#align(center)[
+  #image("visual-research.jpg", height: 76%)
+]
+#place(bottom)[
+  #text(
+    size: 0.6em,
+    fill: gray,
+  )[Scholz, Tobias & Lübke, Daniel. (2019). Improving Automatic BPMN Layouting by Experimentally Evaluating User Preferences. 10.1007/978-3-030-16181-1_70.]
+]
+
+---
+
+#code-image("gw")
+#alternatives[][
+  #H(65, 32, r: 0.2em, fill: red)
+  #H(63, 50.5, r: 0.2em, fill: green, stroke: green)
+  #H(65, 69, r: 0.2em, fill: red)
+  #place(top + right, dy: 1.3em)[Gateway centered between its outermost bendpoints]
+][
+  #H(65, 32, r: 0.2em, fill: red)
+  #H(65, 50.5, r: 0.2em, fill: red)
+  #H(65, 69, r: 0.2em, fill: red)
+  #place(top + right, dy: 1.3em)[Min spacing between bend points]
+][
+  #H(65, 32, r: 0.2em, fill: red)
+  #H(63, 50.5, r: 0.2em, fill: green, stroke: green)
+  #H(65, 50.5, r: 0.2em, fill: red)
+  #H(65, 69, r: 0.2em, fill: red)
+  #place(top + right, dy: 1.3em)[Sufficiently above, or sufficiently below, or same height]
+][
+  #H(65, 32, r: 0.2em, fill: red)
+  #H(63, 50.5, r: 0.2em, fill: green, stroke: green)
+  #H(65, 50.5, r: 0.2em, fill: red)
+  #H(65, 69, r: 0.2em, fill: red)
+  #place(top + right, dy: 1.3em)[Sufficiently above, or sufficiently below, or same height]
+  #place(top + left, dx: 65%, dy: 45%)[#line(length: 5cm, stroke: 3pt + purple)]
+]
+
+---
+
+#text(size: 0.4em)[
+  ```
+      // Gateway neighbors: Ensure that the target node of a gateway is either exactly at the same
+      // height (so the edge is straight to the right) or sufficiently offset to the top or bottom
+      // such that the connecting edge can leave to the top or bottom of the gateway node.
+      // Otherwise, it will result in diagonal edges (which is only for gateway nodes due to the
+      // collapsing logic (`VerticalCollapsed`)).
+      // How it works:
+      // First introduce helper variables:
+      //  (1) `min := (min_vertical_space_between_gateway_bendpoints/2)`
+      //  (2) `max := num_nodes * greatest distance * vertical_space`
+      //  (3) `dist := ((aux(gateway) + (gateway.height / 2) as f64) - (aux(first) + (first.height / 2) as f64))`
+      //
+      // The goal is either:
+      //  * `dist == 0` or
+      //  * `|dist| >= min`
+      //
+      // This can be achieved with the big M method (ChatGPT helped me here!) using two constraints:
+      //  (1) `d >= 0 * z0 + min * z+ +   L * z-`
+      //  (2) `d <= 0 * z0 +   U * z+ - min * z-`
+      //  (3) `z0 + z+ + z- == 1`: To choose just one of the three modes.
+      //
+      // The `z0`, `z+` and `z-` binary variables are helper variables to select the mode of the ILP.
+      // Replacing constants `L := -max`, `U := max`, and eliminating the redundant `0*z0`:
+      //  (1) `d >= min * z+ - max * z-`
+      //  (2) `d <= max * z+ - min * z-`
+      //
+      // gives us:
+      //  (1) `z0 == 1 ==> d >= 0 && d <= 0`, i.e. `d \in [0, 0]`
+      //  (1) `z+ == 1 ==> d >= min && d <= max`, i.e. `d \in [min, max]`
+      //  (1) `z- == 1 ==> d >= -max && d <= -min`, i.e. `d \in [-max, -min]`
+  ```
+]
+
+---
+
+#code-image("gw-edge-case-1", width: 70%)
+
+---
+
+#code-image("gw-edge-case-2")
 
 == Display Text Positioning
 
-Grid and just brute forcing it. Could
+#code-image("display-text-positioning")
+#alternatives[][
+  #place(top + left, dx: 63.5%, dy: 54%)[
+    #rect(width: 2em, height: 0.6em, fill: none, stroke: blue + 3pt)
+  ]
+][
+  #place(top + left, dx: 63.5%, dy: 32%)[
+    #rect(width: 2em, height: 0.6em, fill: none, stroke: blue + 3pt)
+  ]
+][
+  #place(top + left, dx: 58%, dy: 37%)[
+    #rect(width: 2em, height: 0.6em, fill: none, stroke: blue + 3pt)
+  ]
+]
 
 == Positioning
+
+#code-image("positioning-1", width: 83%)
+
+---
+
+#code-image("positioning-2", width: 83%)
+#place(center + top)[
+  #raw("[place @t6 above @p1-t2]", lang: "bpmd")
+]
 
 = PE-BPMD In More Depth
 
