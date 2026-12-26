@@ -1,0 +1,30 @@
+= Customer
+
+# Becoming Interested
+# Ask Quote
+- Receive Quote
+ T! ->bored Waiting too long
+X Evaluate Quote ->ev-q
+
+. Search Elsewhere <-bored
+
+. Search Elsewhere <-ev-q Good
+
+. Accept Quote <-ev-q Unsuitable
+
+
+= My Company
+
+# Receive Request
+- Work through Request
+# Send Quote
+- Wait for Accept
+  T! ->postmortem Portmortem Time
+. WorkyWork
+
+. Why did we fail? <-postmortem
+
+
+MF <-ask-quote ->recv-req
+MF <-send-quote ->recv-quote
+MF <-accept-quote ->wait-for-accept

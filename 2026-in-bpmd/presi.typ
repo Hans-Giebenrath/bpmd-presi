@@ -4,7 +4,7 @@
 // PE-BPMD Closer Look
 // Outlook
 //
-#import "@preview/touying:0.7.4": *
+#import "@preview/touying:0.8.1": *
 #import themes.simple: *
 
 #set text(font: "Inter")
@@ -116,7 +116,7 @@
 
 #h(2cm) #box[
   - WAT?
-  - Quick Comparison with Last Year
+  - Quick Comparison with 2025
   - New Tooling
   - Layout
   - PE-BPMD In More Depth
@@ -128,11 +128,9 @@
 == What is BPMN?
 
 #align(center)[#image(
-  "./Buying-at-Amazon-Collaboration.webp",
+  "what-is-bpmn.svg",
   height: 85%,
 )]
-
-#place(bottom)[#text(fill: gray, size: 0.7em)[https://www.businessprocessincubator.com/content/amazon-fulfillment/]]
 
 == Why BPMN
 
@@ -174,15 +172,8 @@ Good Ol' Textfiles.#pause Vim-ready.#pause I don't have a mouse.
 - 2024: Students from U of T kick-off the Project
 - coding coding coding#pause, e.g. for 2026 until Nov:
 #align(center)[#image("./git-activity.jpg", width: 10em)]
-#pause
-#place(
-  top + left,
-  dx: 57%,
-  dy: 65%,
-  text(fill: red, stroke: red)[ILP Crisis],
-)
 
-= Quick Comparison with Last Year
+= Quick Comparison with 2025
 
 == It's Still Broken
 
@@ -200,7 +191,7 @@ Good Ol' Textfiles.#pause Vim-ready.#pause I don't have a mouse.
   ],
 )
 
-== Last Year Example
+== 2025 Example
 
 #image("old.pdf", height: 85%)
 
@@ -215,7 +206,7 @@ Good Ol' Textfiles.#pause Vim-ready.#pause I don't have a mouse.
   #H(44.7, 33.1, r: 0.4cm)
 ]
 
-== Last Year Example - This Year
+== 2025 Example vs 2026
 
 #code-image("last-year")
 
@@ -238,7 +229,9 @@ Good Ol' Textfiles.#pause Vim-ready.#pause I don't have a mouse.
 
 == Playground
 
-#align(center)[#image("./playground.jpg", height: 85%)]
+https://hans-giebenrath.github.io/bpmd-antora/playground/index.html
+
+#align(center)[#image("./playground.jpg", height: 65%)]
 
 = Layout
 
@@ -248,9 +241,9 @@ Good Ol' Textfiles.#pause Vim-ready.#pause I don't have a mouse.
   #image("./sugiyama-phases.svg", width: 80%)
 ]
 
-== Sugiyama for BPMN
-
-#code-image("last-year")
+//== Sugiyama for BPMN
+//
+//#code-image("last-year")
 
 == Message Flows
 
@@ -315,11 +308,21 @@ Good Ol' Textfiles.#pause Vim-ready.#pause I don't have a mouse.
 
 #code-image("layout-data-3")
 
-== Gateway Outgoing Nodes ILP
+== Gateway Edges ILP
+
+#code-image("gw")
+#pause
+#H(65, 32, r: 0.2em, fill: red)
+#H(63, 50.5, r: 0.2em, fill: green, stroke: green)
+#H(65, 69, r: 0.2em, fill: red)
+#place(top + right, dy: 1.3em)[Gateway centered between its outermost bendpoints]
+
+---
 
 #align(center)[
   #image("visual-research.jpg", height: 76%)
 ]
+
 #place(bottom)[
   #text(
     size: 0.6em,
@@ -330,22 +333,22 @@ Good Ol' Textfiles.#pause Vim-ready.#pause I don't have a mouse.
 ---
 
 #code-image("gw")
-#alternatives[][
-  #H(65, 32, r: 0.2em, fill: red)
-  #H(63, 50.5, r: 0.2em, fill: green, stroke: green)
-  #H(65, 69, r: 0.2em, fill: red)
-  #place(top + right, dy: 1.3em)[Gateway centered between its outermost bendpoints]
-][
-  #H(65, 32, r: 0.2em, fill: red)
-  #H(65, 50.5, r: 0.2em, fill: red)
-  #H(65, 69, r: 0.2em, fill: red)
-  #place(top + right, dy: 1.3em)[Min spacing between bend points]
-][
-  #H(65, 32, r: 0.2em, fill: red)
-  #H(63, 50.5, r: 0.2em, fill: green, stroke: green)
-  #H(65, 50.5, r: 0.2em, fill: red)
-  #H(65, 69, r: 0.2em, fill: red)
-  #place(top + right, dy: 1.3em)[Sufficiently above, or sufficiently below, or same height]
+#alternatives[
+  #place(top + right, dy: 1.3em)[Note possible :(]
+  #place(top + left, dx: 60%, dy: 57.5%)[
+    #rect(width: 5em, height: 3em, fill: white)
+  ]
+  #place(top + left, dx: 74%, dy: 62%)[
+    #rect(width: 6em, height: 3em, fill: white)
+  ]
+  #place(top + left, dy: 10%)[
+    #rect(width: 6em, height: 15.5em, fill: white)
+  ]
+  //][
+  //  #H(65, 32, r: 0.2em, fill: red)
+  //  #H(65, 50.5, r: 0.2em, fill: red)
+  //  #H(65, 69, r: 0.2em, fill: red)
+  //  #place(top + right, dy: 1.3em)[Min spacing between bend points]
 ][
   #H(65, 32, r: 0.2em, fill: red)
   #H(63, 50.5, r: 0.2em, fill: green, stroke: green)
@@ -429,7 +432,52 @@ Good Ol' Textfiles.#pause Vim-ready.#pause I don't have a mouse.
 
 = PE-BPMD In More Depth
 
+#let whatispebpmn = [
+  #place(bottom)[
+    #text(
+      size: 0.6em,
+      fill: gray,
+    )[Pullonen, P., Tom, J., Matulevičius, R. et al. Privacy-enhanced BPMN: enabling data privacy analysis in business processes models. Softw Syst Model 18, 3235–3264 (2019). https://doi.org/10.1007/s10270-019-00718-z]
+  ]
+
+  #grid(
+    columns: (auto, auto),
+
+    image("./pe-bpmn-paper-example.jpg", height: 60%),
+    [
+      #set text(size: 0.7em)
+      (Modified by me:)
+      #table(
+        columns: 5,
+        table.header([Participant], [Data 1], [Protected Data 1], [Data 2], [Result]),
+
+        [Party 1], [V], [H], [], [V],
+        [Party 2], [], [H], [V], [V],
+        [Network], [], [H], [], [V],
+      )
+      / H: "Hidden", access to the ciphertext only.
+      / A: "Accessible", access to the ciphertext _and_ decryption keys (or similar).
+      / V: "Visible", access to the plaintext.
+    ],
+  )
+
+  #alternatives[][
+    // The table shows that some data is visible which might should be protected.
+    #H(95.85, 41.4)
+  ][
+    #H(73, 40, r: 7cm)
+  ]
+]
+
 == What is PE-BPMN?
+
+#touying-render(whatispebpmn, subslides: "1-2")
+
+== Plethora of Protections in PE-BPMN
+
+#align(center)[
+  #image("./pe-bpmn-tree.png", height: 70%)
+]
 #place(bottom)[
   #text(
     size: 0.6em,
@@ -437,61 +485,7 @@ Good Ol' Textfiles.#pause Vim-ready.#pause I don't have a mouse.
   )[Pullonen, P., Tom, J., Matulevičius, R. et al. Privacy-enhanced BPMN: enabling data privacy analysis in business processes models. Softw Syst Model 18, 3235–3264 (2019). https://doi.org/10.1007/s10270-019-00718-z]
 ]
 
-#grid(
-  columns: (auto, auto),
-
-  image("./pe-bpmn-paper-example.jpg", height: 60%),
-  [
-    #set text(size: 0.7em)
-    (Modified by me:)
-    #table(
-      columns: 5,
-      table.header([Participant], [Data 1], [Protected Data 1], [Data 2], [Result]),
-
-      [Party 1], [V], [H], [], [V],
-      [Party 2], [], [H], [V], [V],
-      [Network], [], [H], [], [V],
-    )
-    #pause
-    / H: "Hidden", access to the ciphertext only.
-    / A: "Accessible", access to the ciphertext _and_ decryption keys (or similar).
-    / V: "Visible", access to the plaintext.
-  ],
-)
-
-
-#alternatives[][
-  // The table shows that some data is visible which might should be protected.
-  #H(95.85, 41.4)
-][
-  // This table is the thing I am interested in, and I want to show how to calculate it.
-  // Because it is not as trivial as Toivo and I thought.
-  #H(73, 40, r: 7cm)
-]
-
-== Toivo and Me about Visibility Table Generation (paraphrased, from memory)
-
-/ Toivo: It's easy!
-/ Armin: Trivial!
-/ Toivo: Just a simple path traversal!
-/ Armin: Praise the Lord!
-
-#pause
-
-#align(center + horizon)[*Gets complicated with nested protections.*]
-
-== Why PE-BPMD?
-
-#quote(
-  block: true,
-  attribution: [#text(
-    fill: gray,
-  )[Pullonen, P., Tom, J., Matulevičius, R. et al. Privacy-enhanced BPMN: enabling data privacy analysis in business processes models. Softw Syst Model 18, 3235–3264 (2019). https://doi.org/10.1007/s10270-019-00718-z]],
-)[
-  Modeling the querying system with details from the stakeholders’ business processes highlighted unforeseen (and unacceptable) data leakages.
-]
-
-== Where does PE-BPMD fit?
+== Where does PE-BPMN fit? (my opinion)
 
 #let node(body, accent: false, height: 4em) = block(
   width: 100%,
@@ -529,17 +523,38 @@ Good Ol' Textfiles.#pause Vim-ready.#pause I don't have a mouse.
   node(height: 7em)[Evaluation],
 )
 
-== Plethora of Protections in PE-BPMN
+== Visibility Table
 
-#image("./pe-bpmn-tree.png")
+#touying-render(whatispebpmn, subslides: 3)
+
+== Toivo and Me about Visibility Table Generation (paraphrased, from memory)
+
+/ Toivo: It's easy!
+/ Armin: Trivial!
+/ Toivo: Just a simple path traversal!
+/ Armin: Praise the Lord!
+
+#pause
+
+#align(center + horizon)[*Gets complicated with nested protections.*]
+
+//== Why PE-BPMD?
+//
+//#quote(
+//  block: true,
+//  attribution: [#text(
+//    fill: gray,
+//  )[Pullonen, P., Tom, J., Matulevičius, R. et al. Privacy-enhanced BPMN: enabling data privacy analysis in business processes models. Softw Syst Model 18, 3235–3264 (2019). https://doi.org/10.1007/s10270-019-00718-z]],
+//)[
+//  Modeling the querying system with details from the stakeholders’ business processes highlighted unforeseen (and unacceptable) data leakages.
+//]
 
 == What is PE-BPMD?
 
 #grid(
   columns: (1fr, 1fr),
   align: horizon,
-  text(size: 0.34em)[#raw(read("./vistab-ex-6.bpmd"), lang: "bpmd", block: false)],
-  [My interpretation of PE-BPMN stuffed into BPMD.],
+  text(size: 0.64em)[#pe-of-code("vistab-ex-6")], [My interpretation of PE-BPMN stuffed into BPMD.],
 )
 
 ---
@@ -598,9 +613,9 @@ Good Ol' Textfiles.#pause Vim-ready.#pause I don't have a mouse.
 
 ---
 
-#diag-vistab("vistab-ex-3.4")
-
----
+//#diag-vistab("vistab-ex-3.4")
+//
+//---
 
 #diag-vistab("vistab-ex-4")
 
@@ -713,7 +728,7 @@ Normalization of $C(e)(d)$, for example: `VHVHAPPAH` -> `HHHP`
   )[("hardware hacking" + "easy software steps" = "hardware hacking")]
 + If V is not the only letter, remove it #ex("HHHP")
 
-#text(size: 0.7em)[(Not implemented today: HA -> H? Same reasoning as for PA -> P)]
+//#text(size: 0.7em)[(Not implemented today: HA -> H? Same reasoning as for PA -> P)]
 
 ---
 
@@ -834,11 +849,42 @@ Normalization of $C(e)(d)$, for example: `VHVHAPPAH` -> `HHHP`
   $
 ]
 
-== Directly Visible Data: `tee-tasks` and `mpc-tasks`
+== Directly Accessible Data: `tee-tasks` and `mpc-tasks`
 
 #align(center + horizon)[
   #image("./tasks-protection.pdf", height: 84%)
 ]
+
+== Directly Accessible Data
+
+#grid(
+  columns: 3,
+  gutter: 1em,
+  align: horizon,
+  image(width: 7em, "./df.pdf"), image(width: 7em, "./mf.pdf"), image("./nested-protections.svg"),
+)
+
+== III: Visibility Table Cell for $e$, $d$
+
+#grid(
+  columns: (auto, 1fr),
+  column-gutter: 1em,
+  row-gutter: 0.4em,
+  $S$, [Set of PE-BPMD protections],
+  $D$, [Set of data objects],
+  $E$, [Set of entities (pools, protections, network)],
+)
+
+#v(0.8em)
+
+$
+  "DirectlyAccessibleData" & : E -> D -> cal(P)(S) \
+        "SoftwareOperator" & : E -> cal(P)(S) \
+     "TEEHardwareOperator" & : E -> cal(P)(S) \
+   "TEEExternalRootAccess" & : E -> cal(P)(S) \
+         "TEEVulnerableRV" & : E -> D -> cal(P)(S) \
+$
+
 
 = Future
 
@@ -846,7 +892,7 @@ Normalization of $C(e)(d)$, for example: `VHVHAPPAH` -> `HHHP`
 
 #h(2cm) #box[
   - WAT?
-  - Quick Comparison with Last Year
+  - Quick Comparison with 2025
   - New Tooling
   - Layout
   - PE-BPMD In More Depth
