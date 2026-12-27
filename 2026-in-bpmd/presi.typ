@@ -402,22 +402,22 @@ https://hans-giebenrath.github.io/bpmd-antora/playground/index.html
 
 #code-image("gw-edge-case-2")
 
-== Display Text Positioning
-
-#code-image("display-text-positioning")
-#alternatives[][
-  #place(top + left, dx: 63.5%, dy: 54%)[
-    #rect(width: 2em, height: 0.6em, fill: none, stroke: blue + 3pt)
-  ]
-][
-  #place(top + left, dx: 63.5%, dy: 32%)[
-    #rect(width: 2em, height: 0.6em, fill: none, stroke: blue + 3pt)
-  ]
-][
-  #place(top + left, dx: 58%, dy: 37%)[
-    #rect(width: 2em, height: 0.6em, fill: none, stroke: blue + 3pt)
-  ]
-]
+//== Display Text Positioning
+//
+//#code-image("display-text-positioning")
+//#alternatives[][
+//  #place(top + left, dx: 63.5%, dy: 54%)[
+//    #rect(width: 2em, height: 0.6em, fill: none, stroke: blue + 3pt)
+//  ]
+//][
+//  #place(top + left, dx: 63.5%, dy: 32%)[
+//    #rect(width: 2em, height: 0.6em, fill: none, stroke: blue + 3pt)
+//  ]
+//][
+//  #place(top + left, dx: 58%, dy: 37%)[
+//    #rect(width: 2em, height: 0.6em, fill: none, stroke: blue + 3pt)
+//  ]
+//]
 
 == Positioning
 
@@ -432,58 +432,43 @@ https://hans-giebenrath.github.io/bpmd-antora/playground/index.html
 
 = PE-BPMD In More Depth
 
-#let whatispebpmn = [
-  #place(bottom)[
-    #text(
-      size: 0.6em,
-      fill: gray,
-    )[Pullonen, P., Tom, J., Matulevičius, R. et al. Privacy-enhanced BPMN: enabling data privacy analysis in business processes models. Softw Syst Model 18, 3235–3264 (2019). https://doi.org/10.1007/s10270-019-00718-z]
-  ]
-
-  #grid(
-    columns: (auto, auto),
-
-    image("./pe-bpmn-paper-example.jpg", height: 60%),
-    [
-      #set text(size: 0.7em)
-      (Modified by me:)
-      #table(
-        columns: 5,
-        table.header([Participant], [Data 1], [Protected Data 1], [Data 2], [Result]),
-
-        [Party 1], [V], [H], [], [V],
-        [Party 2], [], [H], [V], [V],
-        [Network], [], [H], [], [V],
-      )
-      / H: "Hidden", access to the ciphertext only.
-      / A: "Accessible", access to the ciphertext _and_ decryption keys (or similar).
-      / V: "Visible", access to the plaintext.
-    ],
-  )
-
-  #alternatives[][
-    // The table shows that some data is visible which might should be protected.
-    #H(95.85, 41.4)
-  ][
-    #H(73, 40, r: 7cm)
-  ]
-]
-
 == What is PE-BPMN?
-
-#touying-render(whatispebpmn, subslides: "1-2")
-
-== Plethora of Protections in PE-BPMN
-
-#align(center)[
-  #image("./pe-bpmn-tree.png", height: 70%)
-]
 #place(bottom)[
   #text(
     size: 0.6em,
     fill: gray,
   )[Pullonen, P., Tom, J., Matulevičius, R. et al. Privacy-enhanced BPMN: enabling data privacy analysis in business processes models. Softw Syst Model 18, 3235–3264 (2019). https://doi.org/10.1007/s10270-019-00718-z]
 ]
+
+#grid(
+  columns: (auto, auto),
+
+  image("./pe-bpmn-paper-example.jpg", height: 60%),
+  [
+    #set text(size: 0.7em)
+    (Modified by me:)
+    #table(
+      columns: 5,
+      table.header([Participant], [Data 1], [Protected Data 1], [Data 2], [Result]),
+
+      [Party 1], [V], [H], [], [V],
+      [Party 2], [], [H], [V], [V],
+      [Network], [], [H], [], [V],
+    )
+    / H: "Hidden", access to the ciphertext only.
+    / A: "Accessible", access to the ciphertext _and_ decryption keys (or similar).
+    / V: "Visible", access to the plaintext.
+  ],
+)
+
+#alternatives[][
+  // The table shows that some data is visible which might should be protected.
+  #H(95.85, 41.4)
+  //  ][
+  //    #H(73, 40, r: 7cm)
+]
+
+
 
 == Where does PE-BPMN fit? (my opinion)
 
@@ -522,10 +507,6 @@ https://hans-giebenrath.github.io/bpmd-antora/playground/index.html
   text(size: 1.5em)[->],
   node(height: 7em)[Evaluation],
 )
-
-== Visibility Table
-
-#touying-render(whatispebpmn, subslides: 3)
 
 == Toivo and Me about Visibility Table Generation (paraphrased, from memory)
 
